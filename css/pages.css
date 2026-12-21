@@ -1,0 +1,120 @@
+/* ==========================================================
+   pages.css — multi-page layout, logos, motion & smooth-scroll UX
+   ========================================================== */
+
+[id] { scroll-margin-top: 110px; }
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+::selection { background: rgba(255, 122, 26, .25); }
+
+/* ---------- scroll progress + header + back-to-top ---------- */
+#scrollbar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 400; background: linear-gradient(90deg, var(--orange), #ffb27a); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; will-change: transform; }
+.header { transition: box-shadow .3s, background .3s; }
+.header.scrolled { box-shadow: 0 8px 28px rgba(11, 31, 58, .10); }
+.header .wrap { transition: height .3s; }
+.header.scrolled .wrap { height: 66px; }
+#toTop { position: fixed; right: 20px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 1.25rem; box-shadow: var(--shadow-lg); z-index: 70; opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .3s, transform .3s, background .2s; }
+#toTop.show { opacity: 1; transform: none; pointer-events: auto; }
+#toTop:hover { background: var(--orange); }
+
+/* ---------- reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1); will-change: opacity, transform; }
+.reveal.in { opacity: 1; transform: none; will-change: auto; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.grid .pc, .brandrow .brandtile { animation: rise .55s cubic-bezier(.22, 1, .36, 1) both; }
+.grid .pc:nth-child(2), .brandrow .brandtile:nth-child(2) { animation-delay: .05s; }
+.grid .pc:nth-child(3), .brandrow .brandtile:nth-child(3) { animation-delay: .1s; }
+.grid .pc:nth-child(4), .brandrow .brandtile:nth-child(4) { animation-delay: .15s; }
+.grid .pc:nth-child(n+5), .brandrow .brandtile:nth-child(n+5) { animation-delay: .2s; }
+.pc, .cat, .btn, .brandtile, .gcard { transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary:hover { box-shadow: 0 8px 20px rgba(255, 122, 26, .35); }
+
+/* ---------- brand badges (logos) ---------- */
+.bbadge { display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; }
+.bbadge i { width: 22px; height: 22px; border-radius: 6px; background: var(--bc, #475569); color: #fff; font: 800 .6rem/22px var(--font); font-style: normal; text-align: center; letter-spacing: .02em; flex: none; }
+.bbadge b { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.bbadge img { height: 26px; width: auto; max-width: 90px; object-fit: contain; }
+.bbadge img + i { display: none; }
+.bbadge.lg i { width: 46px; height: 46px; border-radius: 12px; font-size: 1rem; line-height: 46px; }
+.bbadge.lg b { font-size: .95rem; letter-spacing: .02em; text-transform: none; color: var(--ink); }
+.bbadge.lg img { height: 46px; max-width: 150px; }
+.pc .cat-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pc .cat-name em { font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; color: #8a97ad; font-size: .72rem; }
+.pc .cat-name em::before { content: "· "; }
+
+.brandrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.brandtile { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.brandtile:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--bc, var(--orange)); }
+.brandtile small { color: var(--muted); font-size: .78rem; }
+
+/* ---------- inner pages ---------- */
+.nav a { padding: 12px 16px; font-weight: 600; font-size: .9rem; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; transition: color .2s; }
+.nav a:hover { color: var(--navy); }
+.nav a.on { color: var(--navy); border-color: var(--orange); }
+.header .search form, form.search { position: relative; }
+a.hbtn { text-decoration: none; }
+
+.page-hero { background: linear-gradient(120deg, var(--navy), var(--navy-2) 70%, #1b4b8a); color: #fff; position: relative; overflow: hidden; }
+.page-hero::before { content: ""; position: absolute; inset: 0; opacity: .1; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 44px 44px; }
+.page-hero .wrap { position: relative; padding: 56px 0 50px; }
+.page-hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.03em; margin: 8px 0 10px; }
+.page-hero p { color: #c4d1e6; max-width: 62ch; font-size: 1.05rem; }
+.crumbs { font-size: .8rem; color: #9fb2d0; }
+.crumbs a:hover { color: #fff; }
+
+.page { padding: 44px 0 10px; }
+.page > section { margin-bottom: 46px; }
+.page h2 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 14px; }
+.prose { max-width: 74ch; color: #2a3750; }
+.prose p { margin-bottom: 14px; }
+.cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.gcard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; transition: transform .25s, box-shadow .25s; }
+.gcard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.gcard svg { width: 34px; height: 34px; color: var(--orange); margin-bottom: 12px; }
+.gcard h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.gcard p { color: var(--muted); font-size: .92rem; }
+.gcard .link { display: inline-block; margin-top: 10px; }
+
+.acc details { background: #fff; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.acc summary { cursor: pointer; padding: 16px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "+"; font-size: 1.3rem; color: var(--orange); transition: transform .3s; }
+.acc details[open] summary::after { transform: rotate(45deg); }
+.acc details > div { padding: 0 18px 16px; color: #2a3750; }
+
+.guide { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; }
+.guide h2 { margin-bottom: 4px; }
+.guide .meta { color: var(--muted); font-size: .8rem; margin-bottom: 14px; }
+.guide ul { padding-left: 20px; } .guide li { margin-bottom: 6px; }
+.tip { background: #fff7f0; border-left: 4px solid var(--orange); padding: 12px 16px; border-radius: 6px; margin-top: 14px; font-size: .92rem; }
+
+.contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: start; }
+.contact-grid .box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.contact-grid textarea { min-height: 130px; resize: vertical; }
+.cinfo p { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.cinfo p:last-child { border: 0; }
+
+/* product page */
+.pp { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.pp .pimg { cursor: default; aspect-ratio: 1; border-radius: 16px; position: sticky; top: 100px; }
+.pp h1 { font-size: 1.9rem; letter-spacing: -.02em; margin: 10px 0; }
+.pp .price b { font-size: 2rem; }
+.pp-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 18px 0; }
+.pp-actions .qty { margin: 0; } .pp-actions .qty button, .pp-actions .qty span { height: 46px; line-height: 46px; }
+.perks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.perks div { background: var(--bg); border-radius: 10px; padding: 12px 14px; font-size: .84rem; }
+.perks b { display: block; }
+
+/* footer links */
+.footer a { transition: color .2s, padding-left .2s; }
+.footer a:hover { padding-left: 4px; }
+.pay { opacity: .8; font-size: .78rem; }
+
+@media (max-width: 900px) {
+  .contact-grid, .pp { grid-template-columns: 1fr; }
+  .pp .pimg { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  #scrollbar { display: none; }
+}
