@@ -1,0 +1,62 @@
+/* ==========================================================
+   sp-polish.css - refinement layer on top of sp-theme.css
+   Calmer motion, tighter typography, better rhythm.
+   Remove the <link> to this file to go back to plain sp-theme.
+   ========================================================== */
+
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { font-family: var(--font); line-height: 1.6; color: var(--ink); }
+
+/* ---------- typography ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); letter-spacing: -.035em; }
+.hero p { max-width: 50ch; line-height: 1.7; color: #c3cde6; }
+.sec-head h2 { letter-spacing: -.03em; }
+.price b, .hero-stats b, .count { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+
+/* ---------- quieter motion: keep entrances and hovers, drop the endless loops ---------- */
+.topbar { animation: none; background: var(--navy); }
+.hero::before { animation: none; }
+.sp-bolt { animation: none; }
+.meter i { animation: none; }
+.hero-cards .pc { animation: none; }
+.eyebrow::before { animation: none; box-shadow: none; }
+.hero h1 em { animation: none; background-size: 100% 100%; }
+
+/* ---------- rhythm and surfaces ---------- */
+.sec { padding-top: 76px; }
+.sec-head { margin-bottom: 26px; }
+.pc { box-shadow: 0 1px 2px rgba(15, 25, 60, .05), 0 12px 28px rgba(15, 25, 60, .07); }
+.pc:hover { box-shadow: 0 2px 4px rgba(15, 25, 60, .06), 0 28px 56px rgba(15, 25, 60, .16); }
+.pc h3 { line-height: 1.35; }
+.pimg { aspect-ratio: 1 / .85; }
+.pimg img { object-fit: contain; }
+.trust div { box-shadow: 0 1px 2px rgba(15, 25, 60, .05), 0 10px 26px rgba(15, 25, 60, .07); }
+.cat { box-shadow: 0 1px 2px rgba(15, 25, 60, .05), 0 10px 26px rgba(15, 25, 60, .07); }
+.header { border-bottom-color: rgba(228, 233, 244, .9); }
+.nav { position: sticky; top: 74px; z-index: 40; }
+
+/* ---------- inner pages: comfortable reading width ---------- */
+.prose p, .prose li, .guide li { max-width: 68ch; line-height: 1.75; }
+.page-hero h1 { letter-spacing: -.035em; }
+.page-hero p { max-width: 56ch; line-height: 1.7; }
+.guide, .gcard, .box { box-shadow: 0 1px 2px rgba(15, 25, 60, .05), 0 12px 28px rgba(15, 25, 60, .06); }
+details { transition: background .2s, box-shadow .2s; }
+details[open] { box-shadow: 0 12px 28px rgba(15, 25, 60, .08); }
+summary { cursor: pointer; }
+
+/* ---------- forms ---------- */
+.f label { font-weight: 600; font-size: .85rem; color: var(--ink); }
+.f input::placeholder, .f textarea::placeholder, .search input::placeholder { color: #8c97b0; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 720px) {
+  .sec { padding-top: 52px; }
+  .nav { top: 0; position: static; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
