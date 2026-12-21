@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment · Living Cosmos</title>
+<style>
+  :root { --fg:#e8f6ff; --accent:#5cf2c8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; overflow:hidden; background:#04050c; color:var(--fg);
+    font-family:"Segoe UI",system-ui,sans-serif; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  .hud { position:fixed; inset:0; pointer-events:none; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:24px; }
+  h1 { font-size:clamp(2.4rem,9vw,6.5rem); font-weight:800; letter-spacing:.08em;
+    background:linear-gradient(90deg,#5cf2c8,#6ea8ff,#d27bff,#5cf2c8); background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shift 8s linear infinite; filter:drop-shadow(0 0 24px rgba(110,168,255,.45)); }
+  @keyframes shift { to { background-position:300% 0; } }
+  .sub { margin-top:14px; font-size:clamp(.9rem,2vw,1.2rem); opacity:.8; letter-spacing:.2em;
+    text-transform:uppercase; min-height:1.6em; }
+  .sub::after { content:"▌"; margin-left:4px; animation:blink 1s steps(1) infinite; color:var(--accent); }
+  @keyframes blink { 50% { opacity:0; } }
+  .bar { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); display:flex; gap:10px;
+    pointer-events:auto; flex-wrap:wrap; justify-content:center; padding:0 12px; }
+  button { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2); color:var(--fg);
+    padding:10px 18px; border-radius:999px; cursor:pointer; font-size:.85rem; letter-spacing:.08em;
+    backdrop-filter:blur(8px); transition:.25s; }
+  button:hover { background:rgba(92,242,200,.2); border-color:var(--accent); transform:translateY(-2px); }
+  .tip { position:fixed; top:16px; left:50%; transform:translateX(-50%); font-size:.75rem; opacity:.5;
+    letter-spacing:.15em; text-align:center; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="tip">MOVE · CLICK TO EXPLODE · HOLD TO ATTRACT</div>
+<div class="hud">
+  <h1>EXPERIMENT</h1>
+  <div class="sub" id="sub"></div>
+</div>
+<div class="bar">
+  <button data-mode="0">Flow Field</button>
+  <button data-mode="1">Galaxy</button>
+  <button data-mode="2">Constellation</button>
+  <button id="hue">Shift Colors</button>
+</div>
+
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let W, H, DPR = Math.min(devicePixelRatio || 1, 2);
+function resize(){ W = innerWidth; H = innerHeight; cv.width = W*DPR; cv.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+addEventListener('resize', resize); resize();
+
+const mouse = { x:W/2, y:H/2, down:false };
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+addEventListener('pointerdown', e => { mouse.down = true; burst(e.clientX, e.clientY); });
+addEventListener('pointerup', () => mouse.down = false);
+
+let mode = 0, hueBase = 160, t = 0;
+const N = Math.min(1600, Math.floor(W*H/1100));
+const P = Array.from({length:N}, () => ({
+  x:Math.random()*W, y:Math.random()*H, vx:0, vy:0,
+  a:Math.random()*Math.PI*2, r:Math.random()*Math.min(W,H)*.5, s:Math.random()*.6+.2, h:Math.random()*80
+}));
+
+// pseudo-noise flow field
+const flow = (x,y,t) => Math.sin(x*.003+t*.4)*Math.cos(y*.004-t*.3)*Math.PI*2
+                     + Math.sin((x+y)*.002+t*.2)*Math.PI;
+
+const shocks = [];
+function burst(x,y){ shocks.push({x,y,r:0,life:1}); }
+
+function step(p){
+  if(mode===0){
+    const ang = flow(p.x,p.y,t);
+    p.vx += Math.cos(ang)*.12*p.s; p.vy += Math.sin(ang)*.12*p.s;
+  } else if(mode===1){
+    const cx=W/2, cy=H/2, dx=p.x-cx, dy=p.y-cy, d=Math.hypot(dx,dy)+.1;
+    p.vx += (-dy/d)*.18*p.s*(1+120/d) - dx/d*.01;
+    p.vy += ( dx/d)*.18*p.s*(1+120/d) - dy/d*.01;
+  } else {
+    p.vx += Math.cos(p.a+t*.3)*.03; p.vy += Math.sin(p.a+t*.3)*.03;
+  }
+  // mouse force
+  const mx=mouse.x-p.x, my=mouse.y-p.y, md=Math.hypot(mx,my)+.1;
+  if(md<220){
+    const f=(mouse.down?1:-1)*(1-md/220)*(mouse.down?.9:1.4);
+    p.vx += mx/md*f; p.vy += my/md*f;
+  }
+  for(const s of shocks){
+    const sx=p.x-s.x, sy=p.y-s.y, sd=Math.hypot(sx,sy);
+    if(Math.abs(sd-s.r)<40){ p.vx += sx/sd*2.2*s.life; p.vy += sy/sd*2.2*s.life; }
+  }
+  p.vx*=.95; p.vy*=.95; p.x+=p.vx; p.y+=p.vy;
+  if(p.x<0)p.x+=W; if(p.x>W)p.x-=W; if(p.y<0)p.y+=H; if(p.y>H)p.y-=H;
+}
+
+function frame(){
+  t += .016;
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle = mode===2 ? 'rgba(4,5,12,.35)' : 'rgba(4,5,12,.12)';
+  ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='lighter';
+
+  for(const p of P){
+    step(p);
+    const sp = Math.hypot(p.vx,p.vy);
+    ctx.fillStyle = `hsla(${hueBase+p.h+sp*18},90%,${55+sp*8}%,.85)`;
+    ctx.beginPath(); ctx.arc(p.x,p.y,mode===2?1.8:1+sp*.35,0,6.283); ctx.fill();
+  }
+
+  if(mode===2){ // connect nearby points
+    ctx.lineWidth=.6;
+    for(let i=0;i<P.length;i+=2){
+      for(let j=i+2;j<Math.min(i+40,P.length);j+=2){
+        const a=P[i], b=P[j], d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<90){ ctx.strokeStyle=`hsla(${hueBase+a.h},90%,65%,${(1-d/90)*.5})`;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+    }
+  }
+
+  for(let i=shocks.length-1;i>=0;i--){
+    const s=shocks[i]; s.r+=9; s.life-=.018;
+    ctx.strokeStyle=`hsla(${hueBase+40},100%,70%,${Math.max(s.life,0)})`; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.stroke();
+    if(s.life<=0) shocks.splice(i,1);
+  }
+
+  // cursor glow
+  const g=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,90);
+  g.addColorStop(0,`hsla(${hueBase},100%,70%,.25)`); g.addColorStop(1,'transparent');
+  ctx.fillStyle=g; ctx.fillRect(mouse.x-90,mouse.y-90,180,180);
+
+  requestAnimationFrame(frame);
+}
+frame();
+
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = +b.dataset.mode; burst(W/2,H/2);
+  if(mode===2) P.forEach(p => p.a = Math.random()*6.283);
+});
+document.getElementById('hue').onclick = () => { hueBase = (hueBase+55)%360; };
+
+// typewriter subtitle
+const lines = ['Built live through DevBridge','Particles obey the cursor','Click. Hold. Explore.','Made by Tanmoy'];
+const sub = document.getElementById('sub');
+let li=0, ci=0, del=false;
+(function type(){
+  const s = lines[li];
+  sub.textContent = s.slice(0,ci);
+  if(!del && ci<s.length) ci++;
+  else if(!del){ del=true; setTimeout(type,1400); return; }
+  else if(ci>0) ci--;
+  else { del=false; li=(li+1)%lines.length; }
+  setTimeout(type, del?30:70);
+})();
+</script>
+</body>
+</html>
