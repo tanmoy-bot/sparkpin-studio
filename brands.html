@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brands — Buddy Electronics</title>
+  <meta name="description" content="Shop microcontrollers, sensors and components by brand: Arduino, Raspberry Pi, Espressif and more.">
+  <link rel="stylesheet" href="css/buddy.css">
+  <link rel="stylesheet" href="css/buddy-extra.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="brands">
+  <div id="appHeader"></div>
+
+  <section class="page-hero"><div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Brands</div>
+    <h1>Shop by brand</h1>
+    <p>Every manufacturer we stock, with the number of products available. Select a brand to see its parts.</p>
+  </div></section>
+
+  <main class="wrap page">
+    <section><div class="brandrow" id="allBrands"></div></section>
+    <section class="prose"><p class="muted">Brand names and marks belong to their respective owners and are shown only to identify the products we sell. We are an independent reseller.</p></section>
+  </main>
+
+  <div id="appFooter"></div>
+  <script src="js/buddy-seed.js"></script>
+  <script src="js/buddy-db.js"></script>
+  <script src="js/buddy-brands.js"></script>
+  <script src="js/buddy-art.js"></script>
+  <script src="js/buddy-layout.js"></script>
+  <script src="js/buddy-master.js"></script>
+  <script src="js/buddy-ux.js"></script>
+  <script>
+    (async () => {
+      await Buddy.init();
+      const ps = await Buddy.all("products");
+      const by = {};
+      ps.forEach((p) => { (by[p.brand] = by[p.brand] || []).push(p); });
+      document.getElementById("allBrands").innerHTML = Object.entries(by).sort((a, b) => a[0].localeCompare(b[0])).map(([b, list]) => {
+        const cats = [...new Set(list.map((p) => (Buddy.CATEGORIES.find((c) => c.id === p.cat) || {}).name))].join(", ");
+        return `<a class="brandtile" href="index.html?q=${encodeURIComponent(b)}" style="--bc:${Buddy.brandColor(b)}">
+          ${Buddy.brandBadge(b, { big: true, logo: true })}<small>${list.length} product${list.length > 1 ? "s" : ""} · ${Buddy.esc(cats)}</small></a>`;
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
