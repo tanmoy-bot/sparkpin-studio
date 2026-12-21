@@ -1,0 +1,62 @@
+/* ==========================================================
+   sp-fx2.css — extra storefront motion (pairs with js/sp-fx2.js)
+   Loaded automatically by buddy-db.js. Delete the line that loads
+   it there to remove every effect in this file.
+   ========================================================== */
+
+/* page enter / leave */
+@keyframes sx-in { from { opacity: 0; } }
+body { animation: sx-in .5s ease both; }
+body.sx-leave { opacity: 0; transition: opacity .22s ease; }
+
+/* drifting colour orbs behind the page */
+.sx-orb { position: fixed; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(90px); opacity: .5; will-change: transform; }
+.sx-orb.o1 { width: 460px; height: 460px; left: -140px; top: 18vh; background: rgba(255, 122, 26, .22); animation: sx-drift 22s ease-in-out infinite alternate; }
+.sx-orb.o2 { width: 520px; height: 520px; right: -180px; top: 55vh; background: rgba(34, 211, 238, .2); animation: sx-drift 26s ease-in-out -9s infinite alternate-reverse; }
+.sx-orb.o3 { width: 380px; height: 380px; left: 40vw; bottom: -160px; background: rgba(124, 92, 255, .16); animation: sx-drift 30s ease-in-out -4s infinite alternate; }
+@keyframes sx-drift { to { transform: translate(90px, -70px) scale(1.25); } }
+
+/* hero headline: words rise out of a blur, one after another */
+.hero h1 .sx-w { display: inline-block; animation: sx-word .85s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(.8s + var(--wi, 0) * .09s); }
+.hero h1 em.sx-w { animation: sx-word .85s cubic-bezier(.22, 1, .36, 1) backwards, sp-slide 6s linear infinite; animation-delay: calc(.8s + var(--wi, 0) * .09s), 0s; transition: opacity .35s, filter .35s, transform .35s; }
+@keyframes sx-word { from { opacity: 0; transform: translateY(.55em) rotate(3deg); filter: blur(10px); } }
+.hero h1 em.sx-out { opacity: 0 !important; filter: blur(8px); transform: translateY(-.3em); }
+
+/* hero: eyebrow, paragraph, buttons and stats fade up in sequence */
+.hero .eyebrow, .hero p, .hero-cta, .hero-stats { animation: sx-up .8s cubic-bezier(.22, 1, .36, 1) both; }
+.hero .eyebrow { animation-delay: .6s; } .hero p { animation-delay: 1.35s; } .hero-cta { animation-delay: 1.5s; } .hero-stats { animation-delay: 1.65s; }
+@keyframes sx-up { from { opacity: 0; transform: translateY(22px); } }
+
+/* hero cards drift with the scroll */
+.hero-cards { translate: 0 var(--par, 0px); will-change: translate; }
+
+/* magnetic buttons */
+.sx-mag { translate: var(--mgx, 0px) var(--mgy, 0px);
+  transition: translate .3s cubic-bezier(.22, 1, .36, 1), transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s, background .25s, color .25s, border-color .25s; }
+
+/* section headings: the orange underline draws itself in */
+.sec-head.sp-rv h2::after { width: 0; transition: width .9s .25s cubic-bezier(.22, 1, .36, 1); }
+.sec-head.sp-rv.in h2::after { width: 54px; }
+
+/* trust badges pop in */
+.trust .sp-rv.in > span:first-child { animation: sx-pop .7s .15s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes sx-pop { from { transform: scale(0) rotate(-45deg); opacity: 0; } }
+
+/* product photos: a light sweep on hover */
+.pc .pimg::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%); }
+.pc:hover .pimg::after { transform: translateX(130%); transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+
+/* category tiles: icon bounces on hover */
+.cat:hover svg { animation: sx-wiggle .6s ease; }
+@keyframes sx-wiggle { 25% { transform: rotate(-12deg) scale(1.15); } 60% { transform: rotate(9deg) scale(1.1); } }
+
+/* price badge pulse on "sale" tags */
+.pc .off, .pc .badge { animation: sx-badge 2.6s ease-in-out infinite; }
+@keyframes sx-badge { 50% { transform: scale(1.07); } }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .sx-orb, .hero .eyebrow, .hero p, .hero-cta, .hero-stats, .pc .off, .pc .badge { animation: none !important; }
+  .hero h1 .sx-w { opacity: 1; transform: none; filter: none; animation: none; }
+}
+@media (hover: none) { .sx-orb { display: none; } }
