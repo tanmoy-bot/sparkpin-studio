@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maker guides — Buddy Electronics</title>
+  <meta name="description" content="Practical guides: choosing a microcontroller, powering a robot safely, picking motors and drivers, and soil-moisture sensing.">
+  <link rel="stylesheet" href="css/buddy.css">
+  <link rel="stylesheet" href="css/buddy-extra.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="guides">
+  <div id="appHeader"></div>
+
+  <section class="page-hero"><div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Maker guides</div>
+    <h1>Maker guides</h1>
+    <p>Short, practical advice for choosing parts and avoiding the mistakes that burn boards.</p>
+  </div></section>
+
+  <main class="wrap page">
+    <article class="guide" id="start">
+      <h2>Which microcontroller should you start with?</h2>
+      <div class="meta">Beginner · 3 min read</div>
+      <ul>
+        <li><b>Arduino UNO R4 WiFi</b> — the easiest start. Huge tutorial base and 5 V logic that works with most hobby modules.</li>
+        <li><b>ESP32 DevKit</b> — best value when you need WiFi or Bluetooth. Pins are 3.3 V, so check every module's voltage.</li>
+        <li><b>Raspberry Pi Pico W</b> — friendly with MicroPython and drag-and-drop programming, also 3.3 V.</li>
+        <li><b>Arduino Nano Every</b> — pick it when the project has to be small and fit on a breadboard.</li>
+      </ul>
+      <div class="tip"><b>Voltage rule:</b> never feed a 5 V signal into a 3.3 V pin without a level shifter or a voltage divider.</div>
+      <p style="margin-top:14px"><a class="link" href="index.html?q=ESP32">Browse microcontrollers →</a></p>
+    </article>
+
+    <article class="guide" id="power">
+      <h2>Powering a mobile robot safely</h2>
+      <div class="meta">Intermediate · 4 min read</div>
+      <ul>
+        <li>A single 18650 cell is about 3.7 V; two in series give roughly 7.4 V. Use <b>protected</b> cells.</li>
+        <li>Charge cells with a proper charger module, never unattended, and never mix old and new cells.</li>
+        <li>Use a buck converter such as the LM2596 to make a steady 5 V for your board. <b>Set its output with a multimeter before connecting anything.</b></li>
+        <li>Join the grounds of the battery, motor driver and controller, or signals will behave strangely.</li>
+        <li>Add a switch and a fuse on the battery line so a short does not become a fire.</li>
+      </ul>
+      <p style="margin-top:14px"><a class="link" href="index.html?q=18650">Browse power parts →</a></p>
+    </article>
+
+    <article class="guide" id="motors">
+      <h2>Choosing motors and drivers</h2>
+      <div class="meta">Intermediate · 4 min read</div>
+      <ul>
+        <li><b>BO gear motors</b> are the standard for small two-wheel robots. Pair them with an L298N or similar H-bridge.</li>
+        <li>The L298N wastes a couple of volts as heat, so it is fine for hobby robots but not for efficient, high-power builds.</li>
+        <li><b>SG90</b> servos suit light jobs; for a robot arm or steering, use a metal-gear servo such as the MG995.</li>
+        <li><b>NEMA 17</b> steppers give precise positioning for printers and sliders. They work best with a dedicated stepper driver.</li>
+        <li>Power motors from their own supply path, not from the board's 5 V pin, to avoid resets.</li>
+      </ul>
+      <p style="margin-top:14px"><a class="link" href="index.html?q=motor">Browse motors →</a></p>
+    </article>
+
+    <article class="guide" id="soil">
+      <h2>Soil-moisture sensing for smart irrigation</h2>
+      <div class="meta">Beginner · 3 min read</div>
+      <ul>
+        <li>Choose a <b>capacitive</b> sensor. Resistive probes corrode within weeks in wet soil.</li>
+        <li>Calibrate it: note the reading in dry air and in a glass of water, then map your soil readings between the two.</li>
+        <li>Bury the probe at root depth, and keep the electronics above the soil line and out of the rain.</li>
+        <li>Average several readings and sample every few minutes, not continuously — soil moisture changes slowly.</li>
+        <li>Pair it with a DHT22 for air temperature and humidity to decide when watering is really needed.</li>
+      </ul>
+      <p style="margin-top:14px"><a class="link" href="index.html?q=soil">Browse sensors →</a></p>
+    </article>
+  </main>
+
+  <div id="appFooter"></div>
+  <script src="js/buddy-seed.js"></script>
+  <script src="js/buddy-db.js"></script>
+  <script src="js/buddy-brands.js"></script>
+  <script src="js/buddy-art.js"></script>
+  <script src="js/buddy-layout.js"></script>
+  <script src="js/buddy-master.js"></script>
+  <script src="js/buddy-ux.js"></script>
+</body>
+</html>
