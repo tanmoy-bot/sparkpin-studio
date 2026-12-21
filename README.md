@@ -42,6 +42,23 @@ flowchart LR
   B -->|upload photos| St[Supabase Storage]
 ```
 
+## 🗃️ Database
+
+```mermaid
+erDiagram
+  ORDERS ||--o{ ORDER_ITEMS : contains
+  PRODUCTS |o--o{ ORDER_ITEMS : "sold as"
+```
+
+| Table | Holds |
+|---|---|
+| `products` | SKU, name, category, price, MRP, stock, specs, photo |
+| `orders` | customer details, status, payment, totals |
+| `order_items` | products, quantities and prices per order |
+| `admins` | users allowed into the seller panel |
+
+📖 **[Full schema, functions, security rules and API examples](supabase/README.md)**
+
 **Security lives in the database**
 - Row Level Security: shoppers can read active products but not the orders table
 - `place_order()` takes prices from the database and reduces stock in one transaction
@@ -78,7 +95,7 @@ Set `USE_SUPABASE: false` to run on the in-browser database (IndexedDB) instead.
 | `admin.html` | Seller panel |
 | `js/` | App logic and data layer (`buddy-cloud.js`) |
 | `css/` | Theme and styles |
-| `supabase/` | Database schema and functions |
+| `supabase/` | Database schema, functions and backend docs |
 
 ## 👤 Author
 
