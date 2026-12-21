@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddy Electronics — Dev boards, sensors, motors &amp; parts for makers</title>
+  <meta name="description" content="Buddy Electronics sells genuine microcontrollers, sensors, motor drivers, batteries, displays and tools for makers, students and engineers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/buddy.css">
+  <link rel="stylesheet" href="css/buddy-extra.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/sp-theme.css">
+  <link rel="stylesheet" href="css/sp-polish.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span>Free shipping on orders above ₹999 · Genuine parts · GST invoice</span>
+      <span><a href="#" id="openTrack">Track your order</a></span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap">
+      <a href="#top" class="brand" aria-label="Buddy Electronics home">
+        <span class="brand-mark" id="brandMark"></span>
+        <span>Buddy<small>Electronics</small></span>
+      </a>
+
+      <div class="search">
+        <input id="q" type="search" placeholder="Search by name, SKU or brand — e.g. ESP32, lidar, L298N" autocomplete="off" aria-label="Search products">
+        <button id="qBtn" type="button">Search</button>
+        <div class="suggest" id="suggest"></div>
+      </div>
+
+      <div class="head-actions">
+        <button class="hbtn" id="openTrack2" type="button"><span id="icoBox" style="display:contents"></span><span>Orders</span></button>
+        <button class="hbtn" id="openCart" type="button" aria-label="Open cart">
+          <span id="icoCart" style="display:contents"></span><span>Cart</span>
+          <span class="count" id="cartCount" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Categories"><div class="wrap" id="navCats"></div></nav>
+
+  <main id="top">
+    <!-- hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Built for makers</span>
+          <h1>The right parts for your next <em>build</em>.</h1>
+          <p>Genuine microcontrollers, sensors, motors and power electronics, tested and shipped from India within 48 hours with a GST invoice.</p>
+          <div class="hero-cta">
+            <a href="#shop" class="btn btn-primary">Shop all components</a>
+            <a href="#featured" class="btn" style="background:rgba(255,255,255,.12);color:#fff">Best sellers</a>
+          </div>
+          <div class="hero-stats">
+            <div><b id="statProducts">0</b><span>Products</span></div>
+            <div><b>48 h</b><span>Dispatch time</span></div>
+            <div><b>10-day</b><span>Replacement</span></div>
+          </div>
+        </div>
+        <div class="hero-cards" id="heroCards"></div>
+      </div>
+    </section>
+
+    <!-- trust -->
+    <section class="trust">
+      <div class="wrap">
+        <div><span id="tr1"></span><p><b>Fast dispatch</b><span>Ships in 48 hours</span></p></div>
+        <div><span id="tr2"></span><p><b>100% genuine</b><span>Sourced from authorised makers</span></p></div>
+        <div><span id="tr3"></span><p><b>Easy replacement</b><span>10 days, no questions</span></p></div>
+        <div><span id="tr4"></span><p><b>Expert support</b><span>Help with wiring and code</span></p></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- categories -->
+      <section class="sec">
+        <div class="sec-head"><h2>Shop by category</h2></div>
+        <div class="cats" id="catGrid"></div>
+      </section>
+
+      <!-- featured -->
+      <section class="sec" id="featured">
+        <div class="sec-head"><h2>Best sellers</h2><a href="#shop" class="link">View all →</a></div>
+        <div class="grid" id="featGrid"></div>
+      </section>
+
+      <!-- catalogue -->
+      <section class="sec" id="shop">
+        <div class="sec-head"><h2>All components</h2><span class="muted" id="resultCount"></span></div>
+        <div class="shop">
+          <aside class="side" aria-label="Filters">
+            <h4>Category</h4><div id="fCats"></div>
+            <h4>Brand</h4><div id="fBrands"></div>
+            <h4>Max price: <span id="priceLbl">₹4,000</span></h4>
+            <input type="range" id="fPrice" min="100" max="4000" step="100" value="4000">
+            <h4>Availability</h4>
+            <label class="chk"><input type="checkbox" id="fStock"> In stock only</label>
+            <button class="btn btn-line btn-block" id="fReset" style="margin-top:16px">Reset filters</button>
+          </aside>
+          <div>
+            <div class="bar">
+              <select id="sort" aria-label="Sort products">
+                <option value="pop">Most popular</option>
+                <option value="lo">Price: low to high</option>
+                <option value="hi">Price: high to low</option>
+                <option value="rate">Top rated</option>
+                <option value="off">Biggest discount</option>
+              </select>
+            </div>
+            <div class="grid" id="grid"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="fgrid">
+        <div>
+          <div class="brand" style="color:#fff"><span class="brand-mark" id="brandMark2"></span><span>Buddy</span></div>
+          <p style="margin-top:12px;max-width:34ch">Your local source for genuine electronic components, from first-time learners to working engineers.</p>
+        </div>
+        <div><h4>Shop</h4><a href="#shop">All components</a><a href="#featured">Best sellers</a><a href="#" id="openTrack3">Track order</a></div>
+        <div><h4>Support</h4><p>Shipping &amp; delivery</p><p>Returns &amp; replacement</p><p>Bulk orders for schools</p></div>
+        <div><h4>Contact</h4><p>support@buddyelectronics.example</p><p>Mon – Sat, 10 am – 6 pm</p></div>
+      </div>
+      <div class="fbot"><span>© <span id="yr"></span> Buddy Electronics. All rights reserved.</span><span>Prices include GST</span></div>
+    </div>
+  </footer>
+
+  <!-- cart drawer -->
+  <div class="shade" id="shade"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="dh"><h3>Your cart</h3><button class="x" data-close aria-label="Close cart">✕</button></div>
+    <div class="db" id="cartBody"></div>
+    <div class="df" id="cartFoot"></div>
+  </aside>
+
+  <!-- product modal -->
+  <div class="modal" id="pModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="mback" data-close></div>
+    <div class="mcard"><button class="x" data-close aria-label="Close">✕</button><div id="pBody"></div></div>
+  </div>
+
+  <!-- checkout modal -->
+  <div class="modal" id="coModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="mback" data-close></div>
+    <div class="mcard"><button class="x" data-close aria-label="Close">✕</button><div id="coBody"></div></div>
+  </div>
+
+  <!-- track modal -->
+  <div class="modal" id="trModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="mback" data-close></div>
+    <div class="mcard" style="width:min(520px,100%)">
+      <button class="x" data-close aria-label="Close">✕</button>
+      <div style="padding:30px">
+        <h2 style="margin-bottom:6px">Track your order</h2>
+        <p class="muted" style="margin-bottom:18px">Enter your order ID and the phone number you used at checkout.</p>
+        <div class="f"><label for="trId">Order ID</label><input id="trId" placeholder="BE-261218-1234"></div>
+        <div class="f"><label for="trPhone">Phone number</label><input id="trPhone" inputmode="numeric" maxlength="10"></div>
+        <button class="btn btn-primary btn-block" id="trGo">Find my order</button>
+        <div id="trOut" style="margin-top:18px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/buddy-seed.js"></script>
+  <script src="js/buddy-db.js"></script>
+  <script src="js/buddy-art.js"></script>
+  <script src="js/buddy-shop.js"></script>
+  <script src="js/buddy-master.js"></script>
+</body>
+</html>
